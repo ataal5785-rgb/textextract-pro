@@ -1,0 +1,25 @@
+{
+  "overview": "A powerful text extraction and editing platform that uses OCR to extract text from images (JPEG, PNG, PDF, Word) with autocorrect and manual correction tools. Includes full image editing (crop, rotate, brightness), font style preservation, and multi-format export to Word, PDF, and Excel.",
+  "features": [
+    "OCR text extraction from JPEG, PNG, PDF, and Word documents",
+    "Autocorrect suggestions with accept/reject workflow",
+    "Manual text editing with undo/redo and search & replace",
+    "Image editing canvas with crop, rotate, brightness/contrast/saturation controls",
+    "Preserves original graphic design and layout when converting images",
+    "Export to Word (.docx), PDF, and Excel (.xlsx)",
+    "Step-by-step workflow: Upload → Extract → Edit → Export",
+    "Drag and drop file upload with preview"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ocr",
+    "text-extraction",
+    "image-editing",
+    "export",
+    "autocorrect",
+    "pdf",
+    "word",
+    "excel"
+  ],
+  "last_updated": "2026-04-18T10:25:18.942Z"
+}

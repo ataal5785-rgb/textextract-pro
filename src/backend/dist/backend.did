@@ -1,0 +1,74 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type SessionStatus = 
+ variant {
+   complete;
+   failed;
+   pending;
+   processing;
+ };
+type ExtractionSession = 
+ record {
+   confidence: float64;
+   correctedText: text;
+   createdAt: int;
+   extractedText: text;
+   fileBlob: ExternalBlob;
+   filename: text;
+   id: nat;
+   mimeType: text;
+   status: SessionStatus;
+   updatedAt: int;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  createExtractionSession: (fileBlob: ExternalBlob, filename: text, mimeType:
+   text) -> (nat);
+  deleteSession: (id: nat) -> (bool);
+  getSession: (id: nat) -> (opt ExtractionSession) query;
+  listSessions: (limit: nat) -> (vec ExtractionSession) query;
+  saveCorrectedText: (id: nat, correctedText: text) -> (bool);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

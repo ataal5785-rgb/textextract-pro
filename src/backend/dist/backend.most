@@ -1,0 +1,27 @@
+// Version: 1.0.0
+type ExternalBlob__246066408 = Blob;
+type ExtractionSessionInternal__522984041 =
+  {
+    var confidence : Float;
+    var correctedText : Text;
+    createdAt : Int;
+    var extractedText : Text;
+    fileBlob : ExternalBlob__246066408;
+    var filename : Text;
+    id : Nat;
+    var mimeType : Text;
+    var status : SessionStatus__153454161;
+    var updatedAt : Int
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SessionStatus__153454161 = {#complete; #failed; #pending; #processing};
+actor {
+  stable var nextSessionId : Nat;
+  stable sessions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExtractionSessionInternal__522984041]];
+      var elementIndex : Nat__490723111
+    }
+};
